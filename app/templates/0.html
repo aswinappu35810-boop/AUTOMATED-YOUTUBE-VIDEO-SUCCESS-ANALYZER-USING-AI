@@ -1,0 +1,723 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ViralPulse AI | Predict Your YouTube Success</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap');
+        
+        body { font-family: 'Inter', sans-serif; background-color: #030712; color: white; overflow-x: hidden; }
+        .glass {
+            background: rgba(255, 255, 255, 0.1); /* Higher opacity for whiter touch */
+            backdrop-filter: blur(20px); /* Increased blur for iOS-like frost */
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 24px; /* Softer, iOS-style rounding */
+            box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.2), 0 4px 12px rgba(0, 0, 0, 0.2); /* Enhanced inner highlight for whiter touch */
+        }
+        .ios-vibrancy {
+            position: relative;
+            overflow: hidden;
+        }
+        .ios-vibrancy::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.05) 0%, transparent 70%);
+            filter: blur(50px); /* Vibrancy glow effect */
+            z-index: -1;
+            animation: vibrancy-pulse 8s ease-in-out infinite;
+        }
+        @keyframes vibrancy-pulse {
+            0%, 100% { transform: scale(1); opacity: 0.5; }
+            50% { transform: scale(1.1); opacity: 0.8; }
+        }
+        .gradient-text {
+            background: linear-gradient(90deg, #3b82f6, #8b5cf6, #ec4899);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .loader-ring {
+            border-top-color: #3b82f6;
+            animation: spinner 1.5s linear infinite;
+        }
+        @keyframes spinner {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        .horizontal-scroll::-webkit-scrollbar { display: none; }
+        
+        .pulse-glow {
+            box-shadow: 0 0 20px rgba(59, 130, 246, 0.5);
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse {
+            0% { transform: scale(1); opacity: 0.8; }
+            50% { transform: scale(1.05); opacity: 1; }
+            100% { transform: scale(1); opacity: 0.8; }
+        }
+        .gradient-border {
+            border: double 2px transparent;
+            border-radius: 24px;
+            background-image: linear-gradient(#030712, #030712),
+                              linear-gradient(90deg, #3b82f6, #8b5cf6, #ec4899);
+            background-origin: border-box;
+            background-clip: padding-box, border-box;
+        }
+        .stats-card {
+            transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1); /* iOS-like spring animation */
+        }
+        
+        .stats-card:hover {
+            transform: translateY(-10px) scale(1.02); /* Parallax hover */
+            background: rgba(255, 255, 255, 0.04);
+        }
+        .testimonial-card {
+            transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        
+        .testimonial-card:hover {
+            transform: translateY(-5px) scale(1.02);
+            border-color: rgba(59, 130, 246, 0.3);
+        }
+        .tooltip {
+            position: relative;
+            display: inline-block;
+        }
+        .tooltip .tooltip-text {
+            visibility: hidden;
+            width: 200px;
+            background-color: rgba(0, 0, 0, 0.8);
+            color: #fff;
+            text-align: center;
+            border-radius: 6px;
+            padding: 10px;
+            position: absolute;
+            z-index: 1;
+            bottom: 125%;
+            left: 50%;
+            margin-left: -100px;
+            opacity: 0;
+            transition: opacity 0.3s;
+            font-size: 12px;
+        }
+        .tooltip:hover .tooltip-text {
+            visibility: visible;
+            opacity: 1;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 glass py-4 ios-vibrancy">
+        <div class="container mx-auto px-6 flex justify-between items-center">
+            <div class="text-2xl font-800 tracking-tighter flex items-center gap-2">
+                <i class="fa-solid fa-wand-magic-sparkles text-blue-500"></i>
+                VIRALPULSE<span class="text-blue-500">AI</span>
+            </div>
+            <div class="hidden md:flex space-x-8 text-sm font-medium">
+                <a href="#features" class="hover:text-blue-400 transition">Analyzer</a>
+                <a href="#how-it-works" class="hover:text-blue-400 transition">How It Works</a>
+                <a href="#testimonials" class="hover:text-blue-400 transition">Success Stories</a>
+                <a href="#news" class="hover:text-blue-400 transition">News</a>
+                <a href="#pricing" class="hover:text-blue-400 transition">Pricing</a>
+                <a href="#faq" class="hover:text-blue-400 transition">FAQ</a>
+            </div>
+            <button onclick="document.getElementById('results').scrollIntoView({ behavior: 'smooth' })"
+                    class="bg-blue-600 hover:bg-blue-700 px-6 py-2 rounded-full font-semibold transition shadow-lg shadow-blue-500/20">
+                Try Free Analysis
+            </button>
+        </div>
+    </nav>
+    <!-- Hero Section -->
+    <section class="relative pt-32 pb-20 px-6 overflow-hidden ios-vibrancy">
+        <div class="absolute top-0 left-1/2 -translate-x-1/2 w-full h-full -z-10">
+            <div class="absolute top-[-10%] left-[-10%] w-[40%] h-[40%] bg-blue-600/20 blur-[120px] rounded-full"></div>
+            <div class="absolute bottom-[-10%] right-[-10%] w-[40%] h-[40%] bg-purple-600/20 blur-[120px] rounded-full"></div>
+        </div>
+        <div class="container mx-auto text-center" data-aos="fade-up">
+            <h1 class="text-5xl md:text-7xl font-extrabold mb-6 leading-tight">
+                Predict Your <span class="gradient-text" id="animated-headline">Next Viral Hit</span>
+            </h1>
+            <p class="text-gray-400 text-lg md:text-xl max-w-2xl mx-auto mb-10">
+                Upload your video draft and let our AI evaluate your hook, presentation, and relevance before you hit publish.
+                <span class="block text-blue-400 font-semibold mt-2">Used by 50,000+ creators with 95% accuracy rate</span>
+            </p>
+            <!-- Upload Area -->
+            <div class="max-w-3xl mx-auto glass p-8 rounded-3xl border-dashed border-2 border-gray-700 hover:border-blue-500 transition cursor-pointer group" onclick="startAnalysis()">
+                <div id="upload-ui">
+                    <i class="fa-solid fa-cloud-arrow-up text-5xl mb-4 text-gray-500 group-hover:text-blue-500 transition"></i>
+                    <p class="text-xl font-semibold">Drop your video or click to upload</p>
+                    <p class="text-sm text-gray-500 mt-2">MP4, MOV up to 500MB</p>
+                    <div class="mt-6 flex justify-center items-center gap-6 text-sm">
+                        <div class="flex items-center gap-2">
+                            <i class="fa-solid fa-shield text-green-400"></i>
+                            <span>Secure & Private</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <i class="fa-solid fa-bolt text-yellow-400"></i>
+                            <span>90-second Analysis</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <i class="fa-solid fa-chart-simple text-blue-400"></i>
+                            <span>Detailed Report</span>
+                        </div>
+                    </div>
+                </div>
+                <!-- Loading State (Hidden) -->
+                <div id="loading-ui" class="hidden py-10">
+                    <div class="w-16 h-16 border-4 border-gray-700 border-t-blue-500 rounded-full loader-ring mx-auto mb-4"></div>
+                    <p class="text-blue-400 font-mono animate-pulse" id="analysis-status">AI ANALYZING FRAME 422/1200...</p>
+                    <div class="w-full bg-gray-800 h-2 mt-6 rounded-full overflow-hidden">
+                        <div class="bg-gradient-to-r from-blue-500 to-purple-600 h-full transition-all duration-500" id="progress-bar" style="width: 65%"></div>
+                    </div>
+                    <p class="text-gray-400 text-sm mt-4">Analyzing: Hook potential • Visual retention • Audio quality • Trend matching</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Success Rate Score (Appears after interaction) -->
+    <section id="results" class="py-10 px-6 hidden">
+        <div class="container mx-auto max-w-4xl glass p-10 rounded-3xl text-center border-blue-500/30 border ios-vibrancy">
+            <h3 class="text-2xl font-bold mb-4">Viral Potential Score</h3>
+            <div class="text-8xl font-black text-green-400 mb-2 pulse-glow">87<span class="text-4xl">%</span></div>
+            <p class="text-gray-400 mb-6">High Potential! Your "Hook" is in the top 5% of your niche.</p>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-10">
+                <div class="p-4 bg-white/5 rounded-xl hover:bg-white/10 transition">
+                    <div class="text-blue-400 font-bold text-3xl">92/100</div>
+                    <div class="text-xs uppercase text-gray-500">Hook Score</div>
+                    <div class="w-full bg-gray-800 h-1.5 mt-2 rounded-full overflow-hidden">
+                        <div class="bg-blue-500 h-full" style="width: 92%"></div>
+                    </div>
+                </div>
+                <div class="p-4 bg-white/5 rounded-xl hover:bg-white/10 transition">
+                    <div class="text-purple-400 font-bold text-3xl">78/100</div>
+                    <div class="text-xs uppercase text-gray-500">Visuals</div>
+                    <div class="w-full bg-gray-800 h-1.5 mt-2 rounded-full overflow-hidden">
+                        <div class="bg-purple-500 h-full" style="width: 78%"></div>
+                    </div>
+                </div>
+                <div class="p-4 bg-white/5 rounded-xl hover:bg-white/10 transition">
+                    <div class="text-pink-400 font-bold text-3xl">85/100</div>
+                    <div class="text-xs uppercase text-gray-500">Content</div>
+                    <div class="w-full bg-gray-800 h-1.5 mt-2 rounded-full overflow-hidden">
+                        <div class="bg-pink-500 h-full" style="width: 85%"></div>
+                    </div>
+                </div>
+                <div class="p-4 bg-white/5 rounded-xl hover:bg-white/10 transition">
+                    <div class="text-orange-400 font-bold text-3xl">94/100</div>
+                    <div class="text-xs uppercase text-gray-500">Trends</div>
+                    <div class="w-full bg-gray-800 h-1.5 mt-2 rounded-full overflow-hidden">
+                        <div class="bg-orange-500 h-full" style="width: 94%"></div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 text-left">
+                <div class="glass p-6 rounded-2xl">
+                    <h4 class="font-bold text-lg mb-3 text-blue-400">🔥 Strengths</h4>
+                    <ul class="space-y-2">
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-check text-green-400"></i> Excellent hook in first 5 seconds</li>
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-check text-green-400"></i> High production value visuals</li>
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-check text-green-400"></i> Perfect pacing for your niche</li>
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-check text-green-400"></i> Strong trend alignment</li>
+                    </ul>
+                </div>
+                <div class="glass p-6 rounded-2xl">
+                    <h4 class="font-bold text-lg mb-3 text-yellow-400">⚠️ Recommendations</h4>
+                    <ul class="space-y-2">
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-lightbulb text-yellow-400"></i> Add more B-roll between minutes 2-3</li>
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-lightbulb text-yellow-400"></i> Increase audio volume by 15%</li>
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-lightbulb text-yellow-400"></i> Add end screen call-to-action</li>
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-lightbulb text-yellow-400"></i> Consider shorter intro (3 sec vs 7 sec)</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <button class="mt-8 bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 px-8 py-3 rounded-full font-semibold transition shadow-lg shadow-blue-500/20">
+                <i class="fa-solid fa-download mr-2"></i> Download Full Report (PDF)
+            </button>
+        </div>
+    </section>
+    <!-- Statistics Section -->
+    <section class="py-20 px-6">
+        <div class="container mx-auto">
+            <h2 class="text-4xl font-bold text-center mb-16">Trusted by <span class="gradient-text">Top Creators</span></h2>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8">
+                <div class="stats-card glass p-8 rounded-3xl text-center">
+                    <div class="text-5xl font-black text-blue-400 mb-4">50K+</div>
+                    <div class="text-gray-400">Creators Analyzed</div>
+                    <div class="text-xs text-gray-500 mt-2">Across 150+ countries</div>
+                </div>
+                <div class="stats-card glass p-8 rounded-3xl text-center">
+                    <div class="text-5xl font-black text-purple-400 mb-4">95%</div>
+                    <div class="text-gray-400">Accuracy Rate</div>
+                    <div class="text-xs text-gray-500 mt-2">For viral potential prediction</div>
+                </div>
+                <div class="stats-card glass p-8 rounded-3xl text-center">
+                    <div class="text-5xl font-black text-pink-400 mb-4">2.5M</div>
+                    <div class="text-gray-400">Videos Processed</div>
+                    <div class="text-xs text-gray-500 mt-2">And counting</div>
+                </div>
+                <div class="stats-card glass p-8 rounded-3xl text-center">
+                    <div class="text-5xl font-black text-orange-400 mb-4">300%</div>
+                    <div class="text-gray-400">Avg. Growth</div>
+                    <div class="text-xs text-gray-500 mt-2">For creators using our insights</div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Sliding Features Section -->
+    <section id="features" class="py-20">
+        <div class="container mx-auto px-6 mb-12">
+            <h2 class="text-4xl font-bold">Deep Analysis <span class="text-blue-500">Metrics</span></h2>
+            <p class="text-gray-400 max-w-2xl mt-4">Our AI examines 27 different factors to give you the most comprehensive YouTube analysis available.</p>
+        </div>
+        
+        <div class="flex overflow-x-auto gap-6 px-6 horizontal-scroll pb-10">
+            <!-- Card 1 -->
+            <div class="min-w-[300px] md:min-w-[400px] glass p-8 rounded-3xl hover:-translate-y-2 transition duration-300">
+                <div class="w-14 h-14 bg-blue-500/20 rounded-2xl flex items-center justify-center mb-6">
+                    <i class="fa-solid fa-magnet text-blue-500 text-2xl"></i>
+                </div>
+                <h3 class="text-2xl font-bold mb-4">The Hook</h3>
+                <p class="text-gray-400 mb-4">We analyze the first 15-30 seconds using eye-tracking heatmaps and audio retention patterns to ensure viewers don't click away.</p>
+                <div class="text-sm text-blue-400">Key metrics: Drop-off rate • Visual engagement • Audio clarity</div>
+            </div>
+            <!-- Card 2 -->
+            <div class="min-w-[300px] md:min-w-[400px] glass p-8 rounded-3xl hover:-translate-y-2 transition duration-300">
+                <div class="w-14 h-14 bg-purple-500/20 rounded-2xl flex items-center justify-center mb-6">
+                    <i class="fa-solid fa-microphone-lines text-purple-500 text-2xl"></i>
+                </div>
+                <h3 class="text-2xl font-bold mb-4">Presentation</h3>
+                <p class="text-gray-400 mb-4">Analysis of your delivery quality, vocal tone, and energy levels compared to top-performing creators in your niche.</p>
+                <div class="text-sm text-purple-400">Key metrics: Pace • Enthusiasm • Clarity • Confidence</div>
+            </div>
+            <!-- Card 3 -->
+            <div class="min-w-[300px] md:min-w-[400px] glass p-8 rounded-3xl hover:-translate-y-2 transition duration-300">
+                <div class="w-14 h-14 bg-pink-500/20 rounded-2xl flex items-center justify-center mb-6">
+                    <i class="fa-solid fa-clapperboard text-pink-500 text-2xl"></i>
+                </div>
+                <h3 class="text-2xl font-bold mb-4">Visual Edits</h3>
+                <p class="text-gray-400 mb-4">Detecting dead air, identifying optimal transition points, and suggesting B-roll placement for maximum engagement.</p>
+                <div class="text-sm text-pink-400">Key metrics: Cut frequency • Transition smoothness • Visual variety</div>
+            </div>
+             <!-- Card 4 -->
+             <div class="min-w-[300px] md:min-w-[400px] glass p-8 rounded-3xl hover:-translate-y-2 transition duration-300">
+                <div class="w-14 h-14 bg-orange-500/20 rounded-2xl flex items-center justify-center mb-6">
+                    <i class="fa-solid fa-chart-line text-orange-500 text-2xl"></i>
+                </div>
+                <h3 class="text-2xl font-bold mb-4">Trend Relevance</h3>
+                <p class="text-gray-400 mb-4">Cross-referencing your content with current YouTube search trends and algorithm volatility scores.</p>
+                <div class="text-sm text-orange-400">Key metrics: Search volume • Competition • Trend velocity</div>
+            </div>
+            <!-- Card 5 -->
+            <div class="min-w-[300px] md:min-w-[400px] glass p-8 rounded-3xl hover:-translate-y-2 transition duration-300">
+                <div class="w-14 h-14 bg-green-500/20 rounded-2xl flex items-center justify-center mb-6">
+                    <i class="fa-solid fa-arrows-left-right text-green-500 text-2xl"></i>
+                </div>
+                <h3 class="text-2xl font-bold mb-4">Audience Retention</h3>
+                <p class="text-gray-400 mb-4">Predicting where viewers will drop off and providing specific timestamps for improvement.</p>
+                <div class="text-sm text-green-400">Key metrics: Retention curve • Watch time • Re-watch rate</div>
+            </div>
+        </div>
+    </section>
+    <!-- How It Works Section -->
+    <section id="how-it-works" class="py-20 bg-white/5 ios-vibrancy">
+        <div class="container mx-auto px-6">
+            <h2 class="text-4xl font-bold mb-16 text-center">How <span class="gradient-text">ViralPulse AI</span> Works</h2>
+            <div class="grid md:grid-cols-3 gap-8 max-w-5xl mx-auto">
+                <div class="text-center" data-aos="fade-up">
+                    <div class="w-20 h-20 bg-blue-500/20 rounded-full flex items-center justify-center mx-auto mb-6">
+                        <span class="text-2xl font-bold text-blue-500">1</span>
+                    </div>
+                    <h3 class="text-xl font-bold mb-4">Upload Your Video</h3>
+                    <p class="text-gray-400">Simply drag and drop your video file. We support all major formats up to 500MB.</p>
+                </div>
+                <div class="text-center" data-aos="fade-up" data-aos-delay="200">
+                    <div class="w-20 h-20 bg-purple-500/20 rounded-full flex items-center justify-center mx-auto mb-6">
+                        <span class="text-2xl font-bold text-purple-500">2</span>
+                    </div>
+                    <h3 class="text-xl font-bold mb-4">AI Analysis</h3>
+                    <p class="text-gray-400">Our advanced neural network analyzes 27 factors across visual, audio, and content dimensions.</p>
+                </div>
+                <div class="text-center" data-aos="fade-up" data-aos-delay="400">
+                    <div class="w-20 h-20 bg-pink-500/20 rounded-full flex items-center justify-center mx-auto mb-6">
+                        <span class="text-2xl font-bold text-pink-500">3</span>
+                    </div>
+                    <h3 class="text-xl font-bold mb-4">Get Actionable Insights</h3>
+                    <p class="text-gray-400">Receive a detailed report with scores, recommendations, and predicted performance.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Testimonials Section -->
+    <section id="testimonials" class="py-20 px-6">
+        <div class="container mx-auto">
+            <h2 class="text-4xl font-bold mb-16 text-center">Success <span class="gradient-text">Stories</span></h2>
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="testimonial-card glass p-8 rounded-3xl border border-white/5">
+                    <div class="flex items-center mb-6">
+                        <div class="w-12 h-12 rounded-full bg-gradient-to-r from-blue-500 to-purple-600 mr-4"></div>
+                        <div>
+                            <h4 class="font-bold">Alex Johnson</h4>
+                            <p class="text-sm text-gray-500">Tech Reviewer, 500K subscribers</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-300 italic mb-6">"ViralPulse identified that my intros were too long. After fixing them, my CTR increased by 40% in just 2 weeks!"</p>
+                    <div class="flex items-center text-yellow-400">
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                    </div>
+                </div>
+                <div class="testimonial-card glass p-8 rounded-3xl border border-white/5">
+                    <div class="flex items-center mb-6">
+                        <div class="w-12 h-12 rounded-full bg-gradient-to-r from-pink-500 to-orange-600 mr-4"></div>
+                        <div>
+                            <h4 class="font-bold">Sophia Chen</h4>
+                            <p class="text-sm text-gray-500">Beauty Creator, 1.2M subscribers</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-300 italic mb-6">"The trend analysis helped me pivot my content strategy. My last 3 videos went viral thanks to ViralPulse's recommendations."</p>
+                    <div class="flex items-center text-yellow-400">
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                    </div>
+                </div>
+                <div class="testimonial-card glass p-8 rounded-3xl border border-white/5">
+                    <div class="flex items-center mb-6">
+                        <div class="w-12 h-12 rounded-full bg-gradient-to-r from-green-500 to-teal-600 mr-4"></div>
+                        <div>
+                            <h4 class="font-bold">Marcus Rivera</h4>
+                            <p class="text-sm text-gray-500">Gaming Channel, 750K subscribers</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-300 italic mb-6">"The hook analysis transformed my content. I went from 10% to 65% average view duration on my videos."</p>
+                    <div class="flex items-center text-yellow-400">
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- News Section -->
+    <section id="news" class="py-20 bg-white/5 ios-vibrancy">
+        <div class="container mx-auto px-6">
+            <h2 class="text-4xl font-bold mb-12">Latest Algorithm <span class="text-blue-500">Insights</span></h2>
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- News Card 1 -->
+                <div class="group cursor-pointer">
+                    <div class="overflow-hidden rounded-2xl mb-4 h-64 relative">
+                        <img src="https://images.unsplash.com/photo-1611162617213-7d7a39e9b1d7?auto=format&fit=crop&q=80&w=800" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                        <div class="absolute top-4 left-4 bg-blue-600 text-white text-xs px-3 py-1 rounded-full">Trending</div>
+                    </div>
+                    <span class="text-blue-500 text-sm font-bold uppercase tracking-widest">Algorithm Update</span>
+                    <h4 class="text-xl font-bold mt-2 group-hover:text-blue-400 transition">How the 2024 "Slow-Burn" reach works for new creators.</h4>
+                    <p class="text-gray-400 text-sm mt-2">Understanding YouTube's latest algorithm changes that favor consistent growth over viral spikes.</p>
+                </div>
+                <!-- News Card 2 -->
+                <div class="group cursor-pointer">
+                    <div class="overflow-hidden rounded-2xl mb-4 h-64 relative">
+                        <img src="https://images.unsplash.com/photo-1485827404703-89b55fcc595e?auto=format&fit=crop&q=80&w=800" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                        <div class="absolute top-4 left-4 bg-purple-600 text-white text-xs px-3 py-1 rounded-full">AI Research</div>
+                    </div>
+                    <span class="text-purple-500 text-sm font-bold uppercase tracking-widest">AI In Video</span>
+                    <h4 class="text-xl font-bold mt-2 group-hover:text-purple-400 transition">Is AI-generated voice hurting your retention rates?</h4>
+                    <p class="text-gray-400 text-sm mt-2">New study reveals surprising findings about AI voiceovers vs. human delivery.</p>
+                </div>
+                <!-- News Card 3 -->
+                <div class="group cursor-pointer">
+                    <div class="overflow-hidden rounded-2xl mb-4 h-64 relative">
+                        <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&q=80&w=800" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                        <div class="absolute top-4 left-4 bg-pink-600 text-white text-xs px-3 py-1 rounded-full">Case Study</div>
+                    </div>
+                    <span class="text-pink-500 text-sm font-bold uppercase tracking-widest">Editing Strategy</span>
+                    <h4 class="text-xl font-bold mt-2 group-hover:text-pink-400 transition">How MrBeast's editing style is evolving in 2025.</h4>
+                    <p class="text-gray-400 text-sm mt-2">Breaking down the latest editing techniques from top creators and their impact on retention.</p>
+                </div>
+            </div>
+            <div class="text-center mt-12">
+                <button class="glass px-6 py-3 rounded-full font-semibold hover:bg-white/10 transition">
+                    View All Insights <i class="fa-solid fa-arrow-right ml-2"></i>
+                </button>
+            </div>
+        </div>
+    </section>
+    <!-- Pricing Section -->
+    <section id="pricing" class="py-20 px-6">
+        <div class="container mx-auto">
+            <h2 class="text-4xl font-bold mb-16 text-center">Simple, <span class="gradient-text">Transparent</span> Pricing</h2>
+            <div class="grid md:grid-cols-3 gap-8 max-w-5xl mx-auto">
+                <div class="glass p-8 rounded-3xl text-center">
+                    <h3 class="text-2xl font-bold mb-4">Free Trial</h3>
+                    <div class="text-4xl font-black mb-6">$0<span class="text-lg text-gray-400">/month</span></div>
+                    <ul class="space-y-3 mb-8">
+                        <li class="flex items-center justify-center gap-2"><i class="fa-solid fa-check text-green-400"></i> 1 Video Analysis</li>
+                        <li class="flex items-center justify-center gap-2"><i class="fa-solid fa-check text-green-400"></i> Basic Score Report</li>
+                        <li class="flex items-center justify-center gap-2"><i class="fa-solid fa-check text-green-400"></i> 3 Improvement Tips</li>
+                        <li class="flex items-center justify-center gap-2 text-gray-500"><i class="fa-solid fa-x"></i> No Trend Analysis</li>
+                        <li class="flex items-center justify-center gap-2 text-gray-500"><i class="fa-solid fa-x"></i> No Competitor Comparison</li>
+                    </ul>
+                    <button class="w-full glass py-3 rounded-full font-semibold hover:bg-white/10 transition">
+                        Try Free Analysis
+                    </button>
+                </div>
+                <div class="glass gradient-border p-8 rounded-3xl text-center relative">
+                    <div class="absolute top-0 left-1/2 transform -translate-x-1/2 -translate-y-1/2 bg-gradient-to-r from-blue-600 to-purple-600 text-white text-xs px-4 py-1 rounded-full">
+                        MOST POPULAR
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4">Pro Creator</h3>
+                    <div class="text-4xl font-black mb-6">$29<span class="text-lg text-gray-400">/month</span></div>
+                    <ul class="space-y-3 mb-8">
+                        <li class="flex items-center justify-center gap-2"><i class="fa-solid fa-check text-green-400"></i> 10 Videos/Month</li>
+                        <li class="flex items-center justify-center gap-2"><i class="fa-solid fa-check text-green-400"></i> Full Detailed Reports</li>
+                        <li class="flex items-center justify-center gap-2"><i class="fa-solid fa-check text-green-400"></i> Trend Analysis</li>
+                        <li class="flex items-center justify-center gap-2"><i class="fa-solid fa-check text-green-400"></i> Competitor Comparison</li>
+                        <li class="flex items-center justify-center gap-2"><i class="fa-solid fa-check text-green-400"></i> Priority Support</li>
+                    </ul>
+                    <button class="w-full bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 py-3 rounded-full font-semibold transition shadow-lg shadow-blue-500/20">
+                        Start Pro Plan
+                    </button>
+                </div>
+                <div class="glass p-8 rounded-3xl text-center">
+                    <h3 class="text-2xl font-bold mb-4">Agency</h3>
+                    <div class="text-4xl font-black mb-6">$99<span class="text-lg text-gray-400">/month</span></div>
+                    <ul class="space-y-3 mb-8">
+                        <li class="flex items-center justify-center gap-2"><i class="fa-solid fa-check text-green-400"></i> Unlimited Videos</li>
+                        <li class="flex items-center justify-center gap-2"><i class="fa-solid fa-check text-green-400"></i> Team Collaboration</li>
+                        <li class="flex items-center justify-center gap-2"><i class="fa-solid fa-check text-green-400"></i> Custom Reports</li>
+                        <li class="flex items-center justify-center gap-2"><i class="fa-solid fa-check text-green-400"></i> API Access</li>
+                        <li class="flex items-center justify-center gap-2"><i class="fa-solid fa-check text-green-400"></i> Dedicated Account Manager</li>
+                    </ul>
+                    <button class="w-full glass py-3 rounded-full font-semibold hover:bg-white/10 transition">
+                        Contact Sales
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- FAQ Section -->
+    <section id="faq" class="py-20 px-6">
+        <div class="container mx-auto max-w-3xl">
+            <h2 class="text-4xl font-bold mb-12 text-center">Frequently Asked <span class="text-blue-500">Questions</span></h2>
+            <div class="space-y-4">
+                <div class="glass p-6 rounded-2xl cursor-pointer" onclick="toggleFaq(this)">
+                    <div class="flex justify-between items-center">
+                        <h4 class="font-bold">How accurate is the Viral Potential score?</h4>
+                        <i class="fa-solid fa-chevron-down transition"></i>
+                    </div>
+                    <p class="text-gray-400 mt-4 hidden">Our AI is trained on 10 million+ high-performing videos. While no tool can guarantee virality, we maintain an 85% correlation with actual YouTube CTR and retention metrics. Our accuracy is validated by thousands of creators who've seen significant growth after implementing our recommendations.</p>
+                </div>
+                <div class="glass p-6 rounded-2xl cursor-pointer" onclick="toggleFaq(this)">
+                    <div class="flex justify-between items-center">
+                        <h4 class="font-bold">Do you store my video files?</h4>
+                        <i class="fa-solid fa-chevron-down transition"></i>
+                    </div>
+                    <p class="text-gray-400 mt-4 hidden">No. All videos are processed in a secure sandbox and deleted immediately after analysis. Your content remains your intellectual property. We only store the analysis results if you choose to save them to your account for future reference.</p>
+                </div>
+                <div class="glass p-6 rounded-2xl cursor-pointer" onclick="toggleFaq(this)">
+                    <div class="flex justify-between items-center">
+                        <h4 class="font-bold">Does this work for YouTube Shorts?</h4>
+                        <i class="fa-solid fa-chevron-down transition"></i>
+                    </div>
+                    <p class="text-gray-400 mt-4 hidden">Absolutely! We have a specific mode for Shorts that prioritizes 'The Flip' and audio-looping efficiency. Our Shorts analysis focuses on the first 3 seconds, scroll-stopping power, and optimal length between 15-30 seconds.</p>
+                </div>
+                <div class="glass p-6 rounded-2xl cursor-pointer" onclick="toggleFaq(this)">
+                    <div class="flex justify-between items-center">
+                        <h4 class="font-bold">How long does the analysis take?</h4>
+                        <i class="fa-solid fa-chevron-down transition"></i>
+                    </div>
+                    <p class="text-gray-400 mt-4 hidden">For a standard 10-minute video, analysis typically takes 90-120 seconds. We process at approximately 10 seconds of analysis per second of video. Longer videos may take more time, but we provide real-time progress updates throughout.</p>
+                </div>
+                <div class="glass p-6 rounded-2xl cursor-pointer" onclick="toggleFaq(this)">
+                    <div class="flex justify-between items-center">
+                        <h4 class="font-bold">Can I analyze videos from other platforms?</h4>
+                        <i class="fa-solid fa-chevron-down transition"></i>
+                    </div>
+                    <p class="text-gray-400 mt-4 hidden">Currently, we're optimized for YouTube content. However, many creators successfully use ViralPulse for TikTok, Instagram Reels, and other platforms since the fundamental principles of engaging content apply across platforms. We're developing platform-specific features for 2025.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- CTA Section -->
+    <section class="py-20 px-6">
+        <div class="container mx-auto max-w-4xl text-center gradient-border p-12 rounded-3xl ios-vibrancy">
+            <h2 class="text-4xl font-bold mb-6">Ready to <span class="gradient-text">Boost Your Views</span>?</h2>
+            <p class="text-gray-400 text-xl mb-10 max-w-2xl mx-auto">Join 50,000+ creators who've transformed their content strategy with ViralPulse AI.</p>
+            <div class="flex flex-col md:flex-row gap-4 justify-center">
+                <button onclick="startAnalysis()" class="bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 px-8 py-4 rounded-full font-semibold transition shadow-lg shadow-blue-500/20 text-lg">
+                    <i class="fa-solid fa-play mr-2"></i> Try Free Analysis
+                </button>
+                <button class="glass px-8 py-4 rounded-full font-semibold hover:bg-white/10 transition text-lg">
+                    <i class="fa-solid fa-calendar mr-2"></i> Book a Demo
+                </button>
+            </div>
+            <p class="text-gray-500 text-sm mt-8">No credit card required • Free analysis includes full report</p>
+        </div>
+    </section>
+    <!-- Footer -->
+    <footer class="py-10 border-t border-white/10">
+        <div class="container mx-auto px-6">
+            <div class="grid md:grid-cols-4 gap-8 mb-10">
+                <div>
+                    <div class="text-2xl font-800 tracking-tighter flex items-center gap-2 mb-4">
+                        <i class="fa-solid fa-wand-magic-sparkles text-blue-500"></i>
+                        VIRALPULSE<span class="text-blue-500">AI</span>
+                    </div>
+                    <p class="text-gray-500 text-sm">The most advanced AI-powered YouTube video analyzer helping creators maximize their content's viral potential.</p>
+                </div>
+                <div>
+                    <h4 class="font-bold mb-4">Product</h4>
+                    <ul class="space-y-2 text-gray-500">
+                        <li><a href="#features" class="hover:text-white transition">Features</a></li>
+                        <li><a href="#pricing" class="hover:text-white transition">Pricing</a></li>
+                        <li><a href="#testimonials" class="hover:text-white transition">Success Stories</a></li>
+                        <li><a href="#news" class="hover:text-white transition">Insights</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-bold mb-4">Company</h4>
+                    <ul class="space-y-2 text-gray-500">
+                        <li><a href="#" class="hover:text-white transition">About Us</a></li>
+                        <li><a href="#" class="hover:text-white transition">Careers</a></li>
+                        <li><a href="#" class="hover:text-white transition">Blog</a></li>
+                        <li><a href="#" class="hover:text-white transition">Contact</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-bold mb-4">Connect</h4>
+                    <div class="flex space-x-4">
+                        <a href="#" class="w-10 h-10 rounded-full glass flex items-center justify-center hover:bg-white/10 transition">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 rounded-full glass flex items-center justify-center hover:bg-white/10 transition">
+                            <i class="fab fa-youtube"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 rounded-full glass flex items-center justify-center hover:bg-white/10 transition">
+                            <i class="fab fa-linkedin"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 rounded-full glass flex items-center justify-center hover:bg-white/10 transition">
+                            <i class="fab fa-discord"></i>
+                        </a>
+                    </div>
+                    <p class="text-gray-500 text-sm mt-6">support@viralpulse.ai</p>
+                </div>
+            </div>
+            <div class="text-center text-gray-500 text-sm border-t border-white/10 pt-8">
+                <p>&copy; 2025 ViralPulse AI. All rights reserved. | <a href="#" class="hover:text-white transition">Privacy Policy</a> | <a href="#" class="hover:text-white transition">Terms of Service</a></p>
+            </div>
+        </div>
+    </footer>
+    <script>
+        // Initialize Animations
+        AOS.init({ duration: 1000, once: true });
+        // Headline Typing Effect
+        const phrases = ["Next Viral Hit", "Creator Growth", "Perfect Hook", "YouTube Strategy", "Maximum Views", "Audience Retention"];
+        let i = 0;
+        let j = 0;
+        let currentPhrase = "";
+        let isDeleting = false;
+        const headlineEl = document.getElementById("animated-headline");
+        function type() {
+            currentPhrase = phrases[i];
+            if (isDeleting) {
+                headlineEl.textContent = currentPhrase.substring(0, j - 1);
+                j--;
+            } else {
+                headlineEl.textContent = currentPhrase.substring(0, j + 1);
+                j++;
+            }
+            if (!isDeleting && j === currentPhrase.length) {
+                isDeleting = true;
+                setTimeout(type, 2000);
+            } else if (isDeleting && j === 0) {
+                isDeleting = false;
+                i = (i + 1) % phrases.length;
+                setTimeout(type, 500);
+            } else {
+                setTimeout(type, isDeleting ? 50 : 150);
+            }
+        }
+        type();
+        // Mock Analysis Function
+        function startAnalysis() {
+            document.getElementById('upload-ui').classList.add('hidden');
+            document.getElementById('loading-ui').classList.remove('hidden');
+            
+            // Simulate analysis progress
+            let progress = 0;
+            const progressBar = document.getElementById('progress-bar');
+            const statusText = document.getElementById('analysis-status');
+            const statusMessages = [
+                "ANALYZING HOOK POTENTIAL...",
+                "PROCESSING VISUAL RETENTION...",
+                "EVALUATING AUDIO QUALITY...",
+                "CHECKING TREND ALIGNMENT...",
+                "GENERATING FINAL REPORT..."
+            ];
+            let statusIndex = 0;
+            
+            const interval = setInterval(() => {
+                progress += Math.random() * 10;
+                if (progress > 100) progress = 100;
+                progressBar.style.width = `${progress}%`;
+                
+                // Update status text every 20% progress
+                if (progress > statusIndex * 20) {
+                    statusText.textContent = statusMessages[statusIndex];
+                    statusIndex = Math.min(statusIndex + 1, statusMessages.length - 1);
+                }
+                
+                if (progress >= 100) {
+                    clearInterval(interval);
+                    setTimeout(() => {
+                        document.getElementById('loading-ui').classList.add('hidden');
+                        document.getElementById('results').classList.remove('hidden');
+                        document.getElementById('results').scrollIntoView({ behavior: 'smooth' });
+                    }, 500);
+                }
+            }, 200);
+        }
+        // FAQ Toggle
+        function toggleFaq(el) {
+            const p = el.querySelector('p');
+            const icon = el.querySelector('i');
+            p.classList.toggle('hidden');
+            icon.classList.toggle('rotate-180');
+        }
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>

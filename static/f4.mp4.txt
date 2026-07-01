@@ -1,0 +1,7 @@
+This is a placeholder for f4.mp4 video file.
+Please replace this with your actual MP4 video file.
+
+To add your video:
+1. Delete this file
+2. Place your f4.mp4 video file in the static/ directory
+3. Restart your Django development server

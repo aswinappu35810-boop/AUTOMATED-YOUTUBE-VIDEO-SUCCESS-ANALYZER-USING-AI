@@ -1,0 +1,1100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>YouTube | Experience the Future of Video</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/particles.js/2.0.0/particles.min.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap');
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #000;
+            overflow-x: hidden;
+            background: radial-gradient(circle at center, #080808 0%, #000 100%);
+            /* Prevent scrolling while loading */
+            overflow: hidden;
+        }
+
+        #loader {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #000;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+            transition: opacity 0.8s cubic-bezier(0.19, 1, 0.22, 1);
+        }
+
+        .loader-content {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .loader-ring {
+            width: 80px;
+            height: 80px;
+            border: 2px solid rgba(255, 0, 0, 0.1);
+            border-top: 2px solid #FF0000;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            position: absolute;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        #particles-js {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+        }
+
+        .glass {
+            background: rgba(5, 5, 5, 0.8);
+            backdrop-filter: blur(24px) saturate(180%);
+            -webkit-backdrop-filter: blur(24px) saturate(180%);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .navbar-glass {
+            background: rgba(0, 0, 0, 0.4);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .yt-red-gradient {
+            background: linear-gradient(135deg, #FF0000 0%, #990000 100%);
+            box-shadow: 0 10px 30px -10px rgba(255, 0, 0, 0.5);
+        }
+
+        .hover-lift {
+            transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+        }
+
+        .hover-lift:hover {
+            transform: translateY(-8px);
+            border-color: rgba(255, 0, 0, 0.3);
+            box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.5);
+        }
+
+        /* Viral Prediction Bar Animation */
+        @keyframes progress {
+            0% { width: 0%; }
+            100% { width: var(--progress-width); }
+        }
+
+        .progress-fill {
+            animation: progress 2s ease-out forwards;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #000;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #222;
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #FF0000;
+        }
+
+        .glow-orb {
+            position: absolute;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(255, 0, 0, 0.15) 0%, transparent 70%);
+            border-radius: 50%;
+            filter: blur(60px);
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        /* Modal Styles */
+        #loginModal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1000;
+            background: rgba(0, 0, 0, 0.85);
+            backdrop-filter: blur(12px);
+            padding: 80px 20px; /* Added significant top/bottom padding */
+            overflow-y: auto;
+            align-items: flex-start; /* Changed from center to flex-start for robust scrolling */
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        #loginModal.active {
+            display: flex;
+            opacity: 1;
+        }
+
+        .modal-content-wrapper {
+            transform: scale(0.9) translateY(20px);
+            transition: all 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+            width: 100%;
+            max-width: 450px;
+            margin: auto; /* This handles centering when height is NOT constrained */
+        }
+
+        #loginModal.active .modal-content-wrapper {
+            transform: scale(1) translateY(0);
+        }
+
+        /* Signup Modal Styles */
+        #signupModal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1000;
+            background: rgba(0, 0, 0, 0.85);
+            backdrop-filter: blur(12px);
+            padding: 80px 20px;
+            overflow-y: auto;
+            align-items: flex-start;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        #signupModal.active {
+            display: flex;
+            opacity: 1;
+        }
+
+        #signupModal.active .modal-content-wrapper {
+            transform: scale(1) translateY(0);
+        }
+
+        .signup-content-wrapper {
+            max-width: 650px !important;
+        }
+
+        .profile-pic-upload {
+            position: relative;
+            width: 100px;
+            height: 100px;
+            margin: 0 auto 20px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.05);
+            border: 2px dashed rgba(255, 255, 255, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .profile-pic-upload:hover {
+            border-color: #FF0000;
+            background: rgba(255, 0, 0, 0.05);
+        }
+
+        .profile-pic-upload img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: none;
+        }
+
+        .profile-pic-upload span {
+            font-size: 10px;
+            font-bold: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: rgba(255, 255, 255, 0.5);
+        }
+
+        .input-group label {
+            display: block;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: rgba(255, 255, 255, 0.5);
+            margin-bottom: 10px;
+            transition: color 0.3s ease;
+        }
+
+        .input-group:focus-within label {
+            color: #FF0000;
+        }
+
+        .modal-input {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1.5px solid rgba(255, 255, 255, 0.08);
+            border-radius: 16px;
+            padding: 16px 20px;
+            color: white;
+            width: 100%;
+            transition: all 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .modal-input:focus {
+            outline: none;
+            background: rgba(255, 255, 255, 0.08);
+            border-color: rgba(255, 0, 0, 0.5);
+            box-shadow: 0 0 30px rgba(255, 0, 0, 0.1);
+            transform: translateY(-2px);
+        }
+    </style>
+</head>
+<body class="text-white selection:bg-red-600">
+
+    <!-- Loader -->
+    <div id="loader">
+        <div class="loader-content">
+            <div class="loader-ring"></div>
+            <svg class="w-12 h-12 text-red-600 relative z-10" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+            </svg>
+        </div>
+        <div class="mt-8 text-[10px] font-black uppercase tracking-[0.5em] text-red-600/50 animate-pulse">Initializing DNA Engine</div>
+    </div>
+
+    <div id="particles-js"></div>
+
+    <!-- Navigation -->
+    <nav class="absolute top-0 w-full z-50 navbar-glass transition-all duration-500">
+        <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+            <div class="flex items-center gap-2 group cursor-pointer">
+                <svg class="w-9 h-9 text-red-600 transition-transform group-hover:scale-110" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+                </svg>
+                <span class="text-2xl font-black tracking-tighter">YouTube</span>
+            </div>
+            
+            <div class="hidden lg:flex items-center gap-10 text-xs font-bold uppercase tracking-widest text-gray-500">
+                <a href="#" class="hover:text-red-500 transition-colors">Predict</a>
+                <a href="#" class="hover:text-red-500 transition-colors">Creators</a>
+                <a href="#" class="hover:text-red-500 transition-colors">Trends</a>
+                <a href="#" class="hover:text-red-500 transition-colors">API</a>
+            </div>
+
+            <div class="flex items-center gap-6">
+                {% if user.is_authenticated %}
+                <a href="{% url 'upload_video' %}" class="px-8 py-3 yt-red-gradient rounded-full text-xs font-black uppercase tracking-widest hover:brightness-110 transition-all">
+                    Dashboard
+                </a>
+                <a href="{% url 'logout' %}" class="text-sm font-bold hover:text-red-500 transition-colors">Logout</a>
+                {% else %}
+                <button id="signInBtn" class="text-sm font-bold hover:text-red-500 transition-colors">Sign In</button>
+                <button id="tryPredictorBtn" class="px-8 py-3 yt-red-gradient rounded-full text-xs font-black uppercase tracking-widest hover:brightness-110 transition-all">
+                    Try Predictor
+                </button>
+                {% endif %}
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <main class="relative z-10">
+        <section class="min-h-screen flex flex-col items-center justify-center pt-32 px-6 text-center">
+            <div class="inline-flex items-center gap-3 px-4 py-2 rounded-full bg-white/[0.03] border border-white/10 text-[10px] font-bold uppercase tracking-[0.2em] text-red-500 mb-10">
+                <span class="relative flex h-2 w-2">
+                    <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-red-400 opacity-75"></span>
+                    <span class="relative inline-flex rounded-full h-2 w-2 bg-red-600"></span>
+                </span>
+                Powered by Neural Engine 4.0
+            </div>
+            
+            <h1 class="text-6xl md:text-8xl font-black tracking-tighter mb-8 leading-[0.9] max-w-5xl transition-transform duration-300 ease-out" data-parallax-scroll="-0.2" data-parallax-mouse="0.03">
+                Predict Virality. <br/>
+                <span class="text-transparent bg-clip-text bg-gradient-to-b from-white to-gray-500">Master the Algorithm.</span>
+            </h1>
+            
+            <p class="text-gray-400 text-lg md:text-xl max-w-xl mb-12 font-medium leading-relaxed opacity-80 transition-transform duration-300 ease-out" data-parallax-scroll="-0.1">
+                Upload your video metadata and let our AI forecast your reach, engagement, and viral potential before you hit publish.
+            </p>
+
+            <div class="flex flex-col sm:flex-row gap-6 mb-24 transition-transform duration-300 ease-out" data-parallax-scroll="-0.05">
+                <button class="group relative px-12 py-5 yt-red-gradient rounded-full text-lg font-black overflow-hidden transition-all">
+                    <span class="relative z-10">Analyze My Video</span>
+                </button>
+                <button class="px-12 py-5 glass rounded-full text-lg font-bold hover:border-white/20 transition-all">
+                    View Global Trends
+                </button>
+            </div>
+
+            <!-- Virality Prediction Cards -->
+            <div class="w-full max-w-6xl grid grid-cols-1 md:grid-cols-3 gap-6 px-4 mb-20">
+                <!-- Card 1: Reach Prediction -->
+                <div class="glass p-8 rounded-[2.5rem] border border-white/10 text-left hover-lift transition-transform duration-500 ease-out" data-parallax-scroll="0.1">
+                    <div class="flex justify-between items-start mb-6">
+                        <div class="p-3 bg-red-600/20 rounded-2xl">
+                            <svg class="w-6 h-6 text-red-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"></path></svg>
+                        </div>
+                        <span class="text-[10px] font-bold uppercase tracking-widest text-green-500 bg-green-500/10 px-2 py-1 rounded">High Confidence</span>
+                    </div>
+                    <h3 class="text-sm font-bold text-gray-500 uppercase tracking-widest mb-1">Estimated Reach</h3>
+                    <div class="text-4xl font-black mb-4">2.4M - 3.1M</div>
+                    <div class="w-full h-1.5 bg-white/5 rounded-full overflow-hidden">
+                        <div class="progress-fill h-full bg-red-600 rounded-full" style="--progress-width: 85%;"></div>
+                    </div>
+                    <p class="mt-4 text-xs text-gray-500">Based on current CTR patterns in your niche.</p>
+                </div>
+
+                <!-- Card 2: Virality Score -->
+                <div class="glass p-8 rounded-[2.5rem] border border-red-500/20 text-left hover-lift bg-gradient-to-br from-red-600/5 to-transparent transition-transform duration-500 ease-out" data-parallax-scroll="0.2">
+                    <div class="flex justify-between items-start mb-6">
+                        <div class="p-3 bg-orange-600/20 rounded-2xl text-orange-500">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 18.657A8 8 0 016.343 7.343S7 9 9 10c0-2 .5-5 2.986-7C14 5 16.09 5.777 17.656 7.343A7.975 7.975 0 0120 13a7.975 7.975 0 01-2.343 5.657z"></path></svg>
+                        </div>
+                        <span class="animate-pulse text-[10px] font-black uppercase tracking-widest text-red-500">Viral Potential</span>
+                    </div>
+                    <h3 class="text-sm font-bold text-gray-500 uppercase tracking-widest mb-1">Virality Score</h3>
+                    <div class="text-6xl font-black mb-4 text-transparent bg-clip-text bg-gradient-to-r from-red-500 to-white">94<span class="text-2xl">/100</span></div>
+                    <p class="text-xs text-gray-400 font-medium">This video has a 94% chance of hitting the "Trending" page within 48 hours.</p>
+                </div>
+
+                <!-- Card 3: Retention Forecast -->
+                <div class="glass p-8 rounded-[2.5rem] border border-white/10 text-left hover-lift transition-transform duration-500 ease-out" data-parallax-scroll="0.15">
+                    <div class="flex justify-between items-start mb-6">
+                        <div class="p-3 bg-blue-600/20 rounded-2xl">
+                            <svg class="w-6 h-6 text-blue-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                        </div>
+                    </div>
+                    <h3 class="text-sm font-bold text-gray-500 uppercase tracking-widest mb-1">Avg. View Duration</h3>
+                    <div class="text-4xl font-black mb-4">08:42</div>
+                    <div class="flex gap-1 h-8 items-end">
+                        <div class="w-full bg-white/10 h-1/2 rounded-sm"></div>
+                        <div class="w-full bg-white/10 h-2/3 rounded-sm"></div>
+                        <div class="w-full bg-red-600 h-full rounded-sm"></div>
+                        <div class="w-full bg-red-600 h-4/5 rounded-sm"></div>
+                        <div class="w-full bg-white/10 h-1/3 rounded-sm"></div>
+                    </div>
+                    <p class="mt-4 text-xs text-gray-500">Projected 72% retention rate.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Dynamic Content Grid (Why Predict) -->
+        <section class="max-w-7xl mx-auto py-40 px-6 relative">
+            <div class="absolute -top-40 right-0 glow-orb opacity-10"></div>
+            
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-24 gap-8">
+                <div class="max-w-2xl">
+                    <div class="text-red-500 text-[10px] font-black uppercase tracking-[0.5em] mb-4">Advantages</div>
+                    <h2 class="text-5xl md:text-7xl font-black tracking-tighter leading-none">
+                        Why Choose <br/>
+                        <span class="text-transparent bg-clip-text bg-gradient-to-r from-red-600 to-red-400">Neural Alpha?</span>
+                    </h2>
+                </div>
+                <p class="text-gray-500 font-medium max-w-sm pb-2">
+                    Our platform provides the edge needed to outpace the competition and master the ever-changing landscape of digital content.
+                </p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Feature 1 -->
+                <div class="group relative p-px rounded-[3.5rem] bg-gradient-to-b from-white/10 to-transparent hover:from-red-600/40 transition-all duration-700">
+                    <div class="glass h-full p-12 rounded-[3.5rem] overflow-hidden relative flex flex-col">
+                        <div class="absolute -bottom-10 -right-10 w-40 h-40 bg-red-600/5 rounded-full blur-3xl group-hover:bg-red-600/10 transition-colors"></div>
+                        
+                        <div class="mb-10 relative">
+                            <div class="w-16 h-16 bg-white/[0.03] border border-white/10 rounded-2xl flex items-center justify-center group-hover:scale-110 group-hover:border-red-600/30 transition-all duration-500">
+                                <svg class="w-8 h-8 text-red-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path></svg>
+                            </div>
+                        </div>
+                        
+                        <h3 class="text-3xl font-black mb-6 tracking-tighter">Data-Driven Alpha</h3>
+                        <p class="text-gray-500 leading-relaxed font-medium mb-8">Stop guessing. Use real-time trend data to optimize your titles and thumbnails for maximum impact.</p>
+                        
+                        <div class="mt-auto">
+                            <a href="#" class="inline-flex items-center gap-2 text-xs font-black uppercase tracking-widest text-red-500 group-hover:gap-4 transition-all">
+                                Explore Analytics <span class="text-lg">→</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Feature 2 -->
+                <div class="group relative p-px rounded-[3.5rem] bg-gradient-to-b from-white/10 to-transparent hover:from-red-600/40 transition-all duration-700">
+                    <div class="glass h-full p-12 rounded-[3.5rem] overflow-hidden relative flex flex-col">
+                        <div class="absolute -bottom-10 -right-10 w-40 h-40 bg-red-600/5 rounded-full blur-3xl group-hover:bg-red-600/10 transition-colors"></div>
+                        
+                        <div class="mb-10 relative">
+                            <div class="w-16 h-16 bg-white/[0.03] border border-white/10 rounded-2xl flex items-center justify-center group-hover:scale-110 group-hover:border-red-600/30 transition-all duration-500">
+                                <svg class="w-8 h-8 text-red-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+                            </div>
+                        </div>
+                        
+                        <h3 class="text-3xl font-black mb-6 tracking-tighter">Algorithm Shield</h3>
+                        <p class="text-gray-500 leading-relaxed font-medium mb-8">Our AI simulates thousands of user paths to ensure your video is picked up by the recommendation engine.</p>
+                        
+                        <div class="mt-auto">
+                            <a href="#" class="inline-flex items-center gap-2 text-xs font-black uppercase tracking-widest text-red-500 group-hover:gap-4 transition-all">
+                                view engine <span class="text-lg">→</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Feature 3 -->
+                <div class="group relative p-px rounded-[3.5rem] bg-gradient-to-b from-white/10 to-transparent hover:from-red-600/40 transition-all duration-700">
+                    <div class="glass h-full p-12 rounded-[3.5rem] overflow-hidden relative flex flex-col">
+                        <div class="absolute -bottom-10 -right-10 w-40 h-40 bg-red-600/5 rounded-full blur-3xl group-hover:bg-red-600/10 transition-colors"></div>
+                        
+                        <div class="mb-10 relative">
+                            <div class="w-16 h-16 bg-white/[0.03] border border-white/10 rounded-2xl flex items-center justify-center group-hover:scale-110 group-hover:border-red-600/30 transition-all duration-500">
+                                <svg class="w-8 h-8 text-red-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"></path></svg>
+                            </div>
+                        </div>
+                        
+                        <h3 class="text-3xl font-black mb-6 tracking-tighter">Social Synergy</h3>
+                        <p class="text-gray-500 leading-relaxed font-medium mb-8">Forecast how your content will ripple across X, Reddit, and TikTok to drive traffic back to YouTube.</p>
+                        
+                        <div class="mt-auto">
+                            <a href="#" class="inline-flex items-center gap-2 text-xs font-black uppercase tracking-widest text-red-500 group-hover:gap-4 transition-all">
+                                network map <span class="text-lg">→</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Neural Engine Process Section -->
+        <section class="relative py-40 overflow-hidden bg-black">
+            <div class="glow-orb -top-20 -left-20 opacity-30"></div>
+            <div class="glow-orb top-1/2 -right-20 opacity-20"></div>
+            
+            <div class="max-w-7xl mx-auto px-6 relative z-10">
+                <div class="text-center mb-32">
+                    <div class="inline-block px-4 py-1.5 mb-6 rounded-full border border-red-500/20 bg-red-500/5 text-red-500 text-[10px] font-black uppercase tracking-[0.4em]">
+                        The Workflow
+                    </div>
+                    <h2 class="text-6xl md:text-8xl font-black tracking-tighter mb-10 bg-clip-text text-transparent bg-gradient-to-b from-white to-white/40">
+                        The Neural Process
+                    </h2>
+                    <p class="text-gray-500 max-w-2xl mx-auto text-xl font-medium leading-relaxed">
+                        Our engine processes over 15,000 data points per second to decode the algorithm's next move.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 relative">
+                    <!-- Connecting Line (Desktop) -->
+                    <div class="hidden lg:block absolute top-1/2 left-0 w-full h-px bg-gradient-to-r from-transparent via-red-600/20 to-transparent -translate-y-1/2 z-0"></div>
+
+                    <!-- Step 1 -->
+                    <div class="group relative">
+                        <div class="glass p-10 rounded-[2.5rem] border-white/5 relative z-10 hover:border-red-600/50 transition-all duration-500 hover:-translate-y-4 h-full flex flex-col items-start bg-gradient-to-b from-black/60 to-black/20">
+                            <div class="absolute -top-6 -right-4 text-8xl font-black text-white/[0.02] group-hover:text-red-600/10 transition-colors pointer-events-none">01</div>
+                            <div class="w-16 h-16 bg-red-600 rounded-2xl flex items-center justify-center mb-12 shadow-[0_0_30px_rgba(255,0,0,0.4)] group-hover:scale-110 transition-transform">
+                                <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                            </div>
+                            <h4 class="text-2xl font-black mb-4 group-hover:text-red-500 transition-colors">Ingestion</h4>
+                            <p class="text-gray-500 leading-relaxed font-medium">Securely upload your metadata, frame previews, and script transcripts for processing.</p>
+                        </div>
+                    </div>
+
+                    <!-- Step 2 -->
+                    <div class="group relative mt-12 lg:mt-20">
+                        <div class="glass p-10 rounded-[2.5rem] border-white/5 relative z-10 hover:border-red-600/50 transition-all duration-500 hover:-translate-y-4 h-full flex flex-col items-start bg-gradient-to-b from-black/60 to-black/20">
+                            <div class="absolute -top-6 -right-4 text-8xl font-black text-white/[0.02] group-hover:text-red-600/10 transition-colors pointer-events-none">02</div>
+                            <div class="w-16 h-16 bg-white/[0.03] border border-white/10 rounded-2xl flex items-center justify-center mb-12 group-hover:bg-red-600/20 transition-all">
+                                <svg class="w-8 h-8 text-red-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                            </div>
+                            <h4 class="text-2xl font-black mb-4 group-hover:text-red-500 transition-colors">Simulation</h4>
+                            <p class="text-gray-500 leading-relaxed font-medium">Neural networks simulate viewer behavior across millions of diverse demographics.</p>
+                        </div>
+                    </div>
+
+                    <!-- Step 3 -->
+                    <div class="group relative">
+                        <div class="glass p-10 rounded-[2.5rem] border-white/5 relative z-10 hover:border-red-600/50 transition-all duration-500 hover:-translate-y-4 h-full flex flex-col items-start bg-gradient-to-b from-black/60 to-black/20">
+                            <div class="absolute -top-6 -right-4 text-8xl font-black text-white/[0.02] group-hover:text-red-600/10 transition-colors pointer-events-none">03</div>
+                            <div class="w-16 h-16 bg-white/[0.03] border border-white/10 rounded-2xl flex items-center justify-center mb-12 group-hover:bg-red-600/20 transition-all">
+                                <svg class="w-8 h-8 text-red-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M11 3.055A9.001 9.001 0 1020.945 13H11V3.055z" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M20.488 9H15V3.512A9.025 9.025 0 0120.488 9z" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                            </div>
+                            <h4 class="text-2xl font-black mb-4 group-hover:text-red-500 transition-colors">Optimization</h4>
+                            <p class="text-gray-500 leading-relaxed font-medium">Get specific title and thumbnail variants calibrated for maximum virality.</p>
+                        </div>
+                    </div>
+
+                    <!-- Step 4 -->
+                    <div class="group relative mt-12 lg:mt-20">
+                        <div class="glass p-10 rounded-[2.5rem] border-white/5 relative z-10 hover:border-red-600/50 transition-all duration-500 hover:-translate-y-4 h-full flex flex-col items-start bg-gradient-to-b from-black/60 to-black/20">
+                            <div class="absolute -top-6 -right-4 text-8xl font-black text-white/[0.02] group-hover:text-red-600/10 transition-colors pointer-events-none">04</div>
+                            <div class="w-16 h-16 bg-green-500 rounded-2xl flex items-center justify-center mb-12 shadow-[0_0_30px_rgba(34,197,94,0.3)] group-hover:scale-110 transition-transform">
+                                <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                            </div>
+                            <h4 class="text-2xl font-black mb-4 group-hover:text-red-500 transition-colors">Deployment</h4>
+                            <p class="text-gray-500 leading-relaxed font-medium">Launch with confidence knowing your content is mathematically primed to win.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Stats Section -->
+        <section class="py-32 bg-white/[0.02]">
+            <div class="max-w-7xl mx-auto px-6 grid grid-cols-2 md:grid-cols-4 gap-12 text-center">
+                <div>
+                    <div class="text-5xl font-black mb-2 text-red-600">850M+</div>
+                    <div class="text-[10px] uppercase tracking-[0.3em] font-bold text-gray-500">Videos Analyzed</div>
+                </div>
+                <div>
+                    <div class="text-5xl font-black mb-2">92.4%</div>
+                    <div class="text-[10px] uppercase tracking-[0.3em] font-bold text-gray-500">Prediction Accuracy</div>
+                </div>
+                <div>
+                    <div class="text-5xl font-black mb-2 text-red-600">12:1</div>
+                    <div class="text-[10px] uppercase tracking-[0.3em] font-bold text-gray-500">Avg. ROI for Creators</div>
+                </div>
+                <div>
+                    <div class="text-5xl font-black mb-2">24/7</div>
+                    <div class="text-[10px] uppercase tracking-[0.3em] font-bold text-gray-500">Live Trend Monitoring</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA Section -->
+        <section class="py-32 px-6 relative overflow-hidden">
+            <div class="glow-orb bottom-0 right-0 opacity-20"></div>
+            <div class="max-w-4xl mx-auto glass p-16 rounded-[4rem] text-center border-white/10 relative overflow-hidden">
+                <div class="absolute -top-24 -left-24 w-64 h-64 bg-red-600/10 rounded-full blur-3xl"></div>
+                <h2 class="text-4xl md:text-6xl font-black mb-8 tracking-tighter">Ready to Break the Algorithm?</h2>
+                <p class="text-gray-400 text-lg mb-12 max-w-xl mx-auto">Join 50,000+ top-tier creators using Neural Engine to dominate their niche.</p>
+                <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                    <button class="px-10 py-5 yt-red-gradient rounded-full font-black text-lg hover:scale-105 transition-transform">Get Started Free</button>
+                    <button class="px-10 py-5 bg-white/5 border border-white/10 rounded-full font-bold text-lg hover:bg-white/10 transition-all">Contact Sales</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Login Modal -->
+        <div id="loginModal">
+            <div class="modal-content-wrapper p-px rounded-[3rem] bg-gradient-to-b from-white/10 to-transparent mt-5">
+                <div class="glass p-10 rounded-[3rem] relative overflow-hidden ">
+                    <button id="closeModal" class="absolute top-8 right-8 text-gray-500 hover:text-white transition-colors">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                        </svg>
+                    </button>
+
+                    <div class="text-center mb-10">
+                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-red-600/10 border border-red-600/20 text-red-500 text-[9px] font-black uppercase tracking-widest mb-6">
+                            Secure Access
+                        </div>
+                        <h2 class="text-4xl font-black tracking-tighter mb-2">Creator Login</h2>
+                        <p class="text-gray-500 text-sm font-medium">Enter your credentials to manage your neural predictions.</p>
+                    </div>
+
+                    <form class="space-y-6" id="loginForm">
+                        {% csrf_token %}
+                        <div class="input-group">
+                            <label>Neural ID (Email)</label>
+                            <input type="text" id="loginEmail" class="modal-input" placeholder="name@creator.com" required>
+                        </div>
+                        <div class="input-group">
+                            <label>Passkey</label>
+                            <input type="password" id="loginPassword" class="modal-input" placeholder="••••••••" required>
+                        </div>
+                        
+                        <!-- <div class="flex items-center justify-between text-xs font-bold uppercase tracking-widest">
+                            <label class="flex items-center gap-2 text-gray-500 cursor-pointer hover:text-gray-300">
+                                <input type="checkbox" class="accent-red-600"> Remember Me
+                            </label>
+                            <a href="#" class="text-red-500 hover:text-red-400">Forgot Passkey?</a>
+                        </div> -->
+
+                        <button type="submit" class="w-full py-4 yt-red-gradient rounded-2xl text-xs font-black uppercase tracking-[0.2em] hover:brightness-110 transition-all">
+                            Initialize Session
+                        </button>
+                    </form>
+
+                    <div class="mt-8 pt-8 border-t border-white/5 text-center">
+                        <p class="text-gray-500 text-xs font-medium">New to the engine? <a href="#" id="openSignupFromLogin" class="text-white hover:text-red-500 transition-colors">Start Deploying</a></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Signup Modal -->
+        <div id="signupModal">
+            <div class="modal-content-wrapper signup-content-wrapper p-px rounded-[3rem] bg-gradient-to-b from-white/10 to-transparent">
+                <div class="glass p-10 rounded-[3rem] relative overflow-hidden">
+                    <button id="closeSignupModal" class="absolute top-8 right-8 text-gray-500 hover:text-white transition-colors">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                        </svg>
+                    </button>
+
+                    <div class="text-center mb-10">
+                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-red-600/10 border border-red-600/20 text-red-500 text-[9px] font-black uppercase tracking-widest mb-6">
+                            Join Neural Network
+                        </div>
+                        <h2 class="text-4xl font-black tracking-tighter mb-2">Create Account</h2>
+                        <p class="text-gray-500 text-sm font-medium">Deploy your profile and start mastering the algorithm.</p>
+                    </div>
+
+                    <form class="space-y-6" id="signupForm">
+                        {% csrf_token %}
+                        <!-- Profile Pic -->
+                        <div class="text-center">
+                            <label class="input-label">Profile Configuration</label>
+                            <label for="profilePic" class="profile-pic-upload">
+                                <span id="uploadPlaceholder">Upload Avatar</span>
+                                <img id="profilePicPreview" src="#" alt="Preview">
+                                <input type="file" id="profilePic" class="hidden" accept="image/*">
+                            </label>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div class="input-group">
+                                <label>First Name</label>
+                                <input type="text" id="signupFirstName" class="modal-input" placeholder="Neural" required>
+                            </div>
+                            <div class="input-group">
+                                <label>Last Name</label>
+                                <input type="text" id="signupLastName" class="modal-input" placeholder="Alpha" required>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div class="input-group">
+                                <label>Email Interface</label>
+                                <input type="email" id="signupEmail" class="modal-input" placeholder="name@creator.com" required>
+                            </div>
+                            <div class="input-group">
+                                <label>Username</label>
+                                <input type="text" id="signupUsername" class="modal-input" placeholder="neural_user" required>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div class="input-group">
+                                <label>Passkey</label>
+                                <input type="password" id="signupPassword" class="modal-input" placeholder="••••••••" required>
+                            </div>
+                            <div class="input-group">
+                                <label>Confirm Passkey</label>
+                                <input type="password" id="signupConfirmPassword" class="modal-input" placeholder="••••••••" required>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-center gap-2 text-[10px] font-bold uppercase tracking-widest text-gray-500">
+                            <input type="checkbox" class="accent-red-600" required>
+                            <span>I agree to Neural Engine terms and neural protocols</span>
+                        </div>
+
+                        <button type="submit" class="w-full py-4 yt-red-gradient rounded-2xl text-xs font-black uppercase tracking-[0.2em] hover:brightness-110 transition-all">
+                            Complete Deployment
+                        </button>
+                    </form>
+
+                    <div class="mt-8 pt-8 border-t border-white/5 text-center">
+                        <p class="text-gray-500 text-xs font-medium">Already deployed? <a href="#" id="openLoginFromSignup" class="text-white hover:text-red-500 transition-colors">Initiate Session</a></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer class="pt-32 pb-10 px-6 border-t border-white/5 relative bg-black">
+            <div class="max-w-7xl mx-auto flex flex-col items-center">
+                <div class="grid grid-cols-2 md:grid-cols-4 w-full gap-12 mb-24 px-4 text-left">
+                    <div class="col-span-2 md:col-span-1">
+                        <div class="flex items-center gap-2 mb-8">
+                            <svg class="w-8 h-8 text-red-600" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+                            </svg>
+                            <span class="text-xl font-black tracking-tighter">YouTube</span>
+                        </div>
+                        <p class="text-gray-500 text-sm leading-relaxed">The world's first predictive engine for video virality. Built for creators, by data scientists.</p>
+                    </div>
+                    <div>
+                        <h5 class="text-xs font-black uppercase tracking-widest text-red-500 mb-6">Product</h5>
+                        <ul class="space-y-4 text-gray-500 text-sm font-medium">
+                            <li><a href="#" class="hover:text-white transition-colors">Analyzer</a></li>
+                            <li><a href="#" class="hover:text-white transition-colors">A/B Testing</a></li>
+                            <li><a href="#" class="hover:text-white transition-colors">Trend API</a></li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h5 class="text-xs font-black uppercase tracking-widest text-white/50 mb-6">Company</h5>
+                        <ul class="space-y-4 text-gray-500 text-sm font-medium">
+                            <li><a href="#" class="hover:text-white transition-colors">About</a></li>
+                            <li><a href="#" class="hover:text-white transition-colors">Careers</a></li>
+                            <li><a href="#" class="hover:text-white transition-colors">Privacy</a></li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h5 class="text-xs font-black uppercase tracking-widest text-white/50 mb-6">Connect</h5>
+                        <div class="flex gap-4">
+                            <div class="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center hover:bg-red-600 transition-colors cursor-pointer">𝕏</div>
+                            <div class="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center hover:bg-red-600 transition-colors cursor-pointer">Li</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <p class="text-[10px] text-gray-700 font-bold uppercase tracking-widest pt-10 border-t border-white/5 w-full text-center">
+                    Part of the Google Family • © 2026 YouTube Predictive Labs
+                </p>
+            </div>
+        </footer>
+    </main>
+
+    <script>
+        // Page Loader Logic
+        window.addEventListener('load', () => {
+            const loader = document.getElementById('loader');
+            loader.style.opacity = '0';
+            setTimeout(() => {
+                loader.style.display = 'none';
+                document.body.style.overflow = 'auto';
+            }, 800);
+        });
+
+        // Particles initialization with "Twinkling Star" logic
+        particlesJS('particles-js', {
+            "particles": {
+                "number": {
+                    "value": 250,
+                    "density": {
+                        "enable": true,
+                        "value_area": 1000
+                    }
+                },
+                "color": {
+                    "value": "#ffffff"
+                },
+                "shape": {
+                    "type": "circle"
+                },
+                "opacity": {
+                    "value": 0.5,
+                    "random": true,
+                    "anim": {
+                        "enable": true,
+                        "speed": 0.8,
+                        "opacity_min": 0,
+                        "sync": false
+                    }
+                },
+                "size": {
+                    "value": 1.5,
+                    "random": true,
+                    "anim": {
+                        "enable": false
+                    }
+                },
+                "line_linked": {
+                    "enable": false
+                },
+                "move": {
+                    "enable": true,
+                    "speed": 0.05,
+                    "direction": "none",
+                    "random": true,
+                    "straight": false,
+                    "out_mode": "out",
+                    "bounce": false
+                }
+            },
+            "interactivity": {
+                "detect_on": "canvas",
+                "events": {
+                    "onhover": {
+                        "enable": false
+                    },
+                    "onclick": {
+                        "enable": false
+                    }
+                }
+            },
+            "retina_detect": true
+        });
+
+        // Parallax and Scroll Effects
+        window.addEventListener('scroll', () => {
+            const scrolled = window.pageYOffset;
+            
+            // Navbar Appearance
+            const nav = document.querySelector('nav');
+            if (scrolled > 100) {
+                nav.style.padding = '10px 0';
+                nav.style.background = 'rgba(0, 0, 0, 0.8)';
+            } else {
+                nav.style.padding = '0';
+                nav.style.background = 'rgba(0, 0, 0, 0.4)';
+            }
+
+            // Scroll Parallax Elements
+            const parallaxScrollElems = document.querySelectorAll('[data-parallax-scroll]');
+            parallaxScrollElems.forEach(el => {
+                const speed = parseFloat(el.getAttribute('data-parallax-scroll'));
+                el.style.transform = `translateY(${scrolled * speed}px)`;
+            });
+        });
+
+        // Mouse Parallax Effect
+        window.addEventListener('mousemove', (e) => {
+            const { clientX, clientY } = e;
+            const centerX = window.innerWidth / 2;
+            const centerY = window.innerHeight / 2;
+            
+            const mouseX = (clientX - centerX) / centerX;
+            const mouseY = (clientY - centerY) / centerY;
+
+            const parallaxMouseElems = document.querySelectorAll('[data-parallax-mouse]');
+            parallaxMouseElems.forEach(el => {
+                const intensity = parseFloat(el.getAttribute('data-parallax-mouse'));
+                const x = mouseX * intensity * 100;
+                const y = mouseY * intensity * 100;
+                
+                // Get existing scroll parallax transform if any
+                const scrollY = window.pageYOffset;
+                const scrollSpeed = parseFloat(el.getAttribute('data-parallax-scroll')) || 0;
+                const scrollTransform = scrollY * scrollSpeed;
+                
+                el.style.transform = `translateY(${scrollTransform}px) translate(${x}px, ${y}px)`;
+            });
+        });
+
+        // Login Modal Logic
+        const signInBtn = document.getElementById('signInBtn');
+        const loginModal = document.getElementById('loginModal');
+        const closeModal = document.getElementById('closeModal');
+
+        // Signup Modal Logic
+        const tryPredictorBtn = document.getElementById('tryPredictorBtn');
+        const signupModal = document.getElementById('signupModal');
+        const closeSignupModal = document.getElementById('closeSignupModal');
+        const profilePicInput = document.getElementById('profilePic');
+        const profilePicPreview = document.getElementById('profilePicPreview');
+        const uploadPlaceholder = document.getElementById('uploadPlaceholder');
+
+        // Modal Transformers
+        const openSignupFromLogin = document.getElementById('openSignupFromLogin');
+        const openLoginFromSignup = document.getElementById('openLoginFromSignup');
+
+        function openModal(modal) {
+            modal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeAllModals() {
+            loginModal.classList.remove('active');
+            signupModal.classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+
+        signInBtn.addEventListener('click', () => openModal(loginModal));
+        tryPredictorBtn.addEventListener('click', () => openModal(signupModal));
+        closeModal.addEventListener('click', closeAllModals);
+        closeSignupModal.addEventListener('click', closeAllModals);
+
+        openSignupFromLogin.addEventListener('click', (e) => {
+            e.preventDefault();
+            loginModal.classList.remove('active');
+            setTimeout(() => openModal(signupModal), 300);
+        });
+
+        openLoginFromSignup.addEventListener('click', (e) => {
+            e.preventDefault();
+            signupModal.classList.remove('active');
+            setTimeout(() => openModal(loginModal), 300);
+        });
+
+        // Background click logic for both
+        [loginModal, signupModal].forEach(modal => {
+            modal.addEventListener('click', (e) => {
+                if (e.target === modal) closeAllModals();
+            });
+        });
+
+        // Profile Picture Preview Logic
+        profilePicInput.addEventListener('change', function() {
+            const file = this.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    profilePicPreview.src = e.target.result;
+                    profilePicPreview.style.display = 'block';
+                    uploadPlaceholder.style.display = 'none';
+                }
+                reader.readAsDataURL(file);
+            }
+        });
+
+        // Prevent click propagation
+        document.querySelectorAll('.modal-content-wrapper').forEach(wrapper => {
+            wrapper.addEventListener('click', (e) => e.stopPropagation());
+        });
+
+        // ==========================================
+        // Authentication Logic
+        // ==========================================
+
+        const loginForm = document.getElementById('loginForm');
+        const signupForm = document.getElementById('signupForm');
+
+        // Helper to get CSRF token
+        function getCsrfToken() {
+            return document.querySelector('[name=csrfmiddlewaretoken]').value;
+        }
+
+        // Handle Login Description
+        if (loginForm) {
+            loginForm.addEventListener('submit', async (e) => {
+                e.preventDefault();
+                const btn = loginForm.querySelector('button[type="submit"]');
+                const originalText = btn.innerText;
+                
+                // Loading State
+                btn.innerHTML = '<span class="animate-pulse">Authenticating...</span>';
+                btn.disabled = true;
+                btn.style.opacity = '0.7';
+
+                const formData = {
+                    username: document.getElementById('loginEmail').value,
+                    password: document.getElementById('loginPassword').value
+                };
+
+                try {
+                    const response = await fetch('/api/login/', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                            'X-CSRFToken': getCsrfToken()
+                        },
+                        body: JSON.stringify(formData)
+                    });
+                    
+                    const data = await response.json();
+                    
+                    if (data.success) {
+                        btn.innerText = 'Success!';
+                        btn.classList.replace('yt-red-gradient', 'bg-green-500');
+                        setTimeout(() => {
+                            window.location.href = data.redirect_url || '/';
+                        }, 500);
+                    } else {
+                        throw new Error(data.error || 'Invalid credentials');
+                    }
+                } catch (error) {
+                    console.error('Login Error:', error);
+                    // Shake animation for error
+                    loginForm.classList.add('animate-pulse');
+                    setTimeout(() => loginForm.classList.remove('animate-pulse'), 500);
+                    
+                    btn.innerText = 'Failed - Try Again';
+                    btn.style.backgroundColor = '#ff0000';
+                    setTimeout(() => {
+                        btn.innerText = originalText;
+                        btn.style.backgroundColor = '';
+                        btn.disabled = false;
+                        btn.style.opacity = '1';
+                    }, 2000);
+                    
+                    alert(error.message);
+                }
+            });
+        }
+
+        // Handle Signup
+        if (signupForm) {
+            signupForm.addEventListener('submit', async (e) => {
+                e.preventDefault();
+                const btn = signupForm.querySelector('button[type="submit"]');
+                const originalText = btn.innerText;
+                
+                const password = document.getElementById('signupPassword').value;
+                const confirmPassword = document.getElementById('signupConfirmPassword').value;
+
+                if (password !== confirmPassword) {
+                    alert("Passkeys do not match.");
+                    return;
+                }
+
+                // Loading State
+                btn.innerHTML = '<span class="animate-pulse">Deploying Profile...</span>';
+                btn.disabled = true;
+                btn.style.opacity = '0.7';
+
+                const formData = {
+                    first_name: document.getElementById('signupFirstName').value,
+                    last_name: document.getElementById('signupLastName').value,
+                    email: document.getElementById('signupEmail').value,
+                    username: document.getElementById('signupUsername').value,
+                    password: password
+                };
+
+                try {
+                    const response = await fetch('/api/signup/', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                            'X-CSRFToken': getCsrfToken()
+                        },
+                        body: JSON.stringify(formData)
+                    });
+                    
+                    const data = await response.json();
+                    
+                    if (data.success) {
+                        btn.innerText = 'Profile Deployed';
+                        btn.classList.replace('yt-red-gradient', 'bg-green-500');
+                        setTimeout(() => {
+                            // Close signup, open login, prefill email
+                            closeAllModals();
+                            document.getElementById('loginEmail').value = formData.username; // Or email
+                            openModal(loginModal);
+                            alert("Account created! Please sign in.");
+                        }, 1000);
+                    } else {
+                        // Handle specific field errors
+                        if (data.errors) {
+                            const errorMsg = Object.values(data.errors).join('\n');
+                            throw new Error(errorMsg);
+                        } else {
+                            throw new Error('Signup failed');
+                        }
+                    }
+                } catch (error) {
+                    console.error('Signup Error:', error);
+                    alert(error.message);
+                    
+                    btn.innerText = 'Deployment Failed';
+                    setTimeout(() => {
+                        btn.innerText = originalText;
+                        btn.disabled = false;
+                        btn.style.opacity = '1';
+                    }, 2000);
+                }
+            });
+        }
+    </script>
+</body>
+</html>
